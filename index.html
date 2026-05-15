@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pattern Generator</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',sans-serif}
+body{background:#0b1120;color:white;min-height:100vh;display:flex;justify-content:center;align-items:center;padding:20px}
+.wrap{background:#1e293b;padding:20px;border-radius:12px;width:100%;max-width:400px}
+h2{text-align:center;color:#8b5cf6;margin-bottom:15px}
+.preview{height:150px;border-radius:8px;margin-bottom:15px;background-size:var(--s,20px) var(--s,20px);background-image:var(--p)}
+.controls{display:grid;gap:10px;margin-bottom:10px}
+label{font-size:13px;color:#94a3b8;display:flex;justify-content:space-between}
+input{width:60%;accent-color:#8b5cf6}
+.code{background:#0b1120;padding:10px;border-radius:8px;font-family:monospace;font-size:12px;color:#10b981;word-break:break-all;position:relative}
+.copy{position:absolute;top:5px;right:5px;background:#334155;border:none;color:white;padding:3px 6px;border-radius:4px;cursor:pointer}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h2>🌀 CSS Pattern Generator</h2>
+  <div class="preview" id="prev"></div>
+  <div class="controls">
+    <label>Tur <select id="type" onchange="update()"><option value="dots">Nuqtalar</option><option value="stripes">Chiziqlar</option><option value="checkers">Shaxmat</option></select></label>
+    <label>Rang <input type="color" id="color" value="#8b5cf6" oninput="update()"></label>
+    <label>Hajm (px) <input type="range" id="size" min="10" max="50" value="20" oninput="update()"></label>
+  </div>
+  <div class="code"><span id="code"></span><button class="copy" onclick="copy()">📋</button></div>
+</div>
+<script>
+function update(){
+  const t=document.getElementById('type').value;
+  const c=document.getElementById('color').value;
+  const s=document.getElementById('size').value;
+  let p='';
+  if(t==='dots') p=`radial-gradient(${c} 2px, transparent 2px)`;
+  else if(t==='stripes') p=`linear-gradient(45deg, ${c} 25%, transparent 25%, transparent 50%, ${c} 50%, ${c} 75%, transparent 75%, transparent)`;
+  else p=`linear-gradient(45deg, #1e293b 25%, transparent 25%, transparent 75%, #1e293b 75%, #1e293b), linear-gradient(45deg, #1e293b 25%, transparent 25%, transparent 75%, #1e293b 75%, #1e293b)`;
+  const css=`background-size: ${s}px ${s}px;\nbackground-image: ${p};`;
+  document.getElementById('prev').style.setProperty('--s',s+'px');
+  document.getElementById('prev').style.setProperty('--p',p.replace(/#1e293b/g,c));
+  document.getElementById('code').textContent=css;
+}
+function copy(){navigator.clipboard.writeText(document.getElementById('code').textContent);alert('Nusxalandi!')}
+update();
+</script>
+</body>
+</html>
